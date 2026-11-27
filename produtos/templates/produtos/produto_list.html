@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Produtos{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Produtos cadastrados</h1>
+    <a href="{% url 'produtos:produto_new' %}" class="btn btn-primary">Novo produto</a>
+  </div>
+
+  {% if produtos %}
+    <div class="table-responsive bg-white shadow-sm rounded">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-primary">
+          <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th class="text-end">Preço</th>
+            <th>Validade</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for produto in produtos %}
+            <tr>
+              <td>{{ produto.nome }}</td>
+              <td class="text-muted">{{ produto.descricao|default:"—" }}</td>
+              <td class="text-end">R$ {{ produto.preco }}</td>
+              <td>{{ produto.validade|date:"d/m/Y" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">Nenhum produto cadastrado ainda.</div>
+  {% endif %}
+{% endblock %}
