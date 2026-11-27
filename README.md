@@ -18,6 +18,24 @@ Sistema para uma instituição de ensino manter o cadastro de alunos e cursos.
 | URL, view e template dos alunos | `/alunos/`: `escola/urls.py`, `escola/views.py`, `escola/templates/escola/aluno_list.html` |
 | URL, view e template dos cursos | `/cursos/`: `escola/urls.py`, `escola/views.py`, `escola/templates/escola/curso_list.html` |
 
+## EA2: Modelos, templates, formulários e views
+
+Cadastro de produtos pelo próprio sistema, sem depender do Django Admin.
+
+| Passo | Requisito | Onde está |
+|---|---|---|
+| 1 | Modelo `Produto` (nome, descrição, preço, validade) | `produtos/models.py` |
+| 2 | Template geral `base.html` com o bloco `content` | `templates/base.html` |
+| 3 | Formulário `ProdutoForm` (ModelForm) | `produtos/forms.py` |
+| 4 | View `produto_new(request)` que grava no banco | `produtos/views.py` → `/produtos/novo/` |
+
+Decisões de implementação:
+
+- `preco` usa `DecimalField` (evita erros de arredondamento do `float` com dinheiro) e aceita apenas valores a partir de R$ 0,01.
+- `ProdutoForm` não aceita validade no passado (`clean_validade`).
+- `produto_new` segue o padrão *Post/Redirect/Get*: após salvar, redireciona para a lista de produtos e mostra uma mensagem de sucesso.
+- Os templates da EA1 passaram a herdar de `base.html`, então todo o sistema compartilha o mesmo layout e menu.
+
 ## Como executar
 
 ```bash
@@ -37,6 +55,8 @@ python manage.py runserver
 | Página | Endereço |
 |---|---|
 | Alunos | http://127.0.0.1:8000/alunos/ |
+| Produtos | http://127.0.0.1:8000/produtos/ |
+| Novo produto | http://127.0.0.1:8000/produtos/novo/ |
 | Cursos | http://127.0.0.1:8000/cursos/ |
 | Django Admin | http://127.0.0.1:8000/admin/ |
 
@@ -55,3 +75,13 @@ python manage.py test
 | Django Admin: alunos | Django Admin: matrícula em cursos |
 |---|---|
 | ![Admin alunos](docs/prints/ea1/ea1-admin-alunos.png) | ![Admin aluno](docs/prints/ea1/ea1-admin-curso.png) |
+
+## Telas da EA2
+
+| Formulário `ProdutoForm` (`/produtos/novo/`) | Produto gravado no banco |
+|---|---|
+| ![Formulário](docs/prints/ea2/ea2-formulario.png) | ![Produto salvo](docs/prints/ea2/ea2-produto-salvo.png) |
+
+| Validação do formulário | Páginas da EA1 herdando `base.html` |
+|---|---|
+| ![Validação](docs/prints/ea2/ea2-validacao.png) | ![Herança](docs/prints/ea2/ea2-heranca-alunos.png) |
