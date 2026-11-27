@@ -36,6 +36,27 @@ Decisões de implementação:
 - `produto_new` segue o padrão *Post/Redirect/Get*: após salvar, redireciona para a lista de produtos e mostra uma mensagem de sucesso.
 - Os templates da EA1 passaram a herdar de `base.html`, então todo o sistema compartilha o mesmo layout e menu.
 
+## EA3: JSON, API com Django Rest Framework e JWT
+
+As respostas escritas (Passos 1, 2 e 4) estão em **[docs/ea3-respostas.md](docs/ea3-respostas.md)**.
+
+| Passo | Requisito | Onde está |
+|---|---|---|
+| 1 | Diferença entre SQL e NoSQL, com vantagens e desvantagens | `docs/ea3-respostas.md` |
+| 2 | JSON equivalente à tabela "Usuários" | `docs/usuarios.json` |
+| 3 | API com Django Rest Framework que retorna esses dados | `api/` → `GET /api/usuarios/` |
+| 4 | Fluxo de autenticação com JWT | `docs/ea3-respostas.md` e rotas `/api/token/` |
+
+| Método e rota | Acesso | Descrição |
+|---|---|---|
+| `GET /api/usuarios/` | Público | Lista os usuários em JSON |
+| `POST /api/usuarios/` | Token JWT | Cadastra um usuário |
+| `POST /api/token/` | Público | Recebe usuário e senha e devolve os tokens `access` e `refresh` |
+| `POST /api/token/refresh/` | Público | Troca o `refresh` por um novo `access` |
+| `POST /api/token/verify/` | Público | Verifica se um token é válido |
+
+Carlos e João já entram no banco pela migração `api/0002_carrega_usuarios_iniciais`, ao rodar `migrate`.
+
 ## Como executar
 
 ```bash
@@ -48,7 +69,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py loaddata escola_exemplo   # dados de exemplo (opcional)
-python manage.py createsuperuser           # acesso ao Django Admin
+python manage.py createsuperuser           # acesso ao Django Admin e login JWT
 python manage.py runserver
 ```
 
@@ -57,6 +78,7 @@ python manage.py runserver
 | Alunos | http://127.0.0.1:8000/alunos/ |
 | Produtos | http://127.0.0.1:8000/produtos/ |
 | Novo produto | http://127.0.0.1:8000/produtos/novo/ |
+| API de usuários | http://127.0.0.1:8000/api/usuarios/ |
 | Cursos | http://127.0.0.1:8000/cursos/ |
 | Django Admin | http://127.0.0.1:8000/admin/ |
 
@@ -85,3 +107,17 @@ python manage.py test
 | Validação do formulário | Páginas da EA1 herdando `base.html` |
 |---|---|
 | ![Validação](docs/prints/ea2/ea2-validacao.png) | ![Herança](docs/prints/ea2/ea2-heranca-alunos.png) |
+
+## Telas da EA3
+
+| API no navegador (`/api/usuarios/`) |
+|---|
+| ![API](docs/prints/ea3/ea3-api-usuarios.png) |
+
+| Fluxo JWT: sem token (401), login e com token (201) |
+|---|
+| ![JWT](docs/prints/ea3/ea3-jwt-terminal.png) |
+
+## Tecnologias
+
+Python 3 · Django 5.2 (LTS) · Django Rest Framework · SimpleJWT · SQLite · Bootstrap 5
