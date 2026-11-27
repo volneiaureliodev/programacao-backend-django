@@ -69,6 +69,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py loaddata escola_exemplo   # dados de exemplo (opcional)
+python manage.py popular_exemplos          # mais alunos, cursos e produtos fictícios (opcional)
 python manage.py createsuperuser           # acesso ao Django Admin e login JWT
 python manage.py runserver
 ```
