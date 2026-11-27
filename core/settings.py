@@ -6,6 +6,7 @@ ambiente. Os valores padrão abaixo servem apenas para desenvolvimento local.
 """
 
 import os
+from datetime import timedelta
 from pathlib import Path
 
 from django.contrib.messages import constants as message_constants
@@ -34,9 +35,15 @@ DJANGO_APPS = [
 LOCAL_APPS = [
     "escola",
     "produtos",
+    "api",
 ]
 
-INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS
+THIRD_PARTY_APPS = [
+    "rest_framework",
+    "rest_framework_simplejwt",
+]
+
+INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -106,3 +113,22 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # --- Mensagens (classes compatíveis com o Bootstrap) ------------------------
 
 MESSAGE_TAGS = {message_constants.ERROR: "danger"}
+
+
+# --- Django Rest Framework e JWT --------------------------------------------
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticatedOrReadOnly",
+    ],
+}
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+    "AUTH_HEADER_TYPES": ("Bearer",),
+}
