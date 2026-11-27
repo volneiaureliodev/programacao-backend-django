@@ -1,0 +1,8 @@
+[
+  {"model": "escola.curso", "pk": 1, "fields": {"titulo": "Análise e Desenvolvimento de Sistemas", "descricao": "Curso tecnólogo voltado ao desenvolvimento de software."}},
+  {"model": "escola.curso", "pk": 2, "fields": {"titulo": "Programação Back-end", "descricao": "Desenvolvimento de aplicações web com Python e Django."}},
+  {"model": "escola.curso", "pk": 3, "fields": {"titulo": "Banco de Dados", "descricao": "Modelagem relacional e linguagem SQL."}},
+  {"model": "escola.aluno", "pk": 1, "fields": {"nome": "Maria", "sobrenome": "Oliveira", "email": "maria.oliveira@email.com", "cursos": [1, 2]}},
+  {"model": "escola.aluno", "pk": 2, "fields": {"nome": "Pedro", "sobrenome": "Santos", "email": "pedro.santos@email.com", "cursos": [2, 3]}},
+  {"model": "escola.aluno", "pk": 3, "fields": {"nome": "Juliana", "sobrenome": "Lima", "email": "juliana.lima@email.com", "cursos": [1]}}
+]
