@@ -8,6 +8,8 @@ ambiente. Os valores padrão abaixo servem apenas para desenvolvimento local.
 import os
 from pathlib import Path
 
+from django.contrib.messages import constants as message_constants
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
@@ -31,6 +33,7 @@ DJANGO_APPS = [
 
 LOCAL_APPS = [
     "escola",
+    "produtos",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS
@@ -98,3 +101,8 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+# --- Mensagens (classes compatíveis com o Bootstrap) ------------------------
+
+MESSAGE_TAGS = {message_constants.ERROR: "danger"}
