@@ -1,6 +1,3 @@
-from io import StringIO
-
-from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
@@ -34,13 +31,14 @@ class EscolaTests(TestCase):
         self.assertContains(response, "1 aluno matriculado")
 
 
-class PopularExemplosCommandTests(TestCase):
-    def test_cadastra_exemplos_sem_duplicar(self):
-        call_command("popular_exemplos", stdout=StringIO())
-        call_command("popular_exemplos", stdout=StringIO())  # segunda execução não duplica
+class DadosExemploTests(TestCase):
+    """Os dados de exemplo são carregados pelas migrações (python manage.py migrate)."""
 
-        self.assertEqual(Curso.objects.count(), 3)
-        self.assertEqual(Aluno.objects.count(), 3)
+    def test_migracoes_cadastram_cursos_alunos_e_produtos(self):
+        self.assertEqual(Curso.objects.count(), 6)
+        self.assertEqual(Aluno.objects.count(), 6)
         self.assertEqual(Produto.objects.count(), 3)
+
+    def test_aluno_de_exemplo_matriculado_em_varios_cursos(self):
         rafael = Aluno.objects.get(email="rafael.almeida@email.com")
         self.assertEqual(rafael.cursos.count(), 3)

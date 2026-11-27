@@ -31,19 +31,19 @@ class ProdutoNewViewTests(TestCase):
     def test_post_valido_grava_no_banco_e_redireciona(self):
         response = self.client.post(self.url, self.dados_validos())
         self.assertRedirects(response, reverse("produtos:produto_list"))
-        produto = Produto.objects.get()
-        self.assertEqual(produto.nome, "Kit de laboratório de Redes")
+        produto = Produto.objects.get(nome="Kit de laboratório de Redes")
         self.assertEqual(produto.preco, Decimal("18.90"))
 
     def test_post_invalido_nao_grava(self):
+        total_antes = Produto.objects.count()
         response = self.client.post(self.url, self.dados_validos(nome="", preco="0"))
         self.assertEqual(response.status_code, 200)
-        self.assertFalse(Produto.objects.exists())
+        self.assertEqual(Produto.objects.count(), total_antes)
         self.assertIn("nome", response.context["form"].errors)
         self.assertIn("preco", response.context["form"].errors)
 
     def test_validade_no_passado_e_rejeitada(self):
         ontem = (timezone.localdate() - timedelta(days=1)).isoformat()
         response = self.client.post(self.url, self.dados_validos(validade=ontem))
-        self.assertFalse(Produto.objects.exists())
+        self.assertFalse(Produto.objects.filter(nome="Kit de laboratório de Redes").exists())
         self.assertIn("validade", response.context["form"].errors)

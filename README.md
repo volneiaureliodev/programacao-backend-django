@@ -67,9 +67,7 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
 
 pip install -r requirements.txt
-python manage.py migrate
-python manage.py loaddata escola_exemplo   # dados de exemplo (opcional)
-python manage.py popular_exemplos          # mais alunos, cursos e produtos fictícios (opcional)
+python manage.py migrate                   # cria o banco e cadastra os dados de exemplo
 python manage.py createsuperuser           # acesso ao Django Admin e login JWT
 python manage.py runserver
 ```
@@ -77,11 +75,22 @@ python manage.py runserver
 | Página | Endereço |
 |---|---|
 | Alunos | http://127.0.0.1:8000/alunos/ |
+| Cursos | http://127.0.0.1:8000/cursos/ |
 | Produtos | http://127.0.0.1:8000/produtos/ |
 | Novo produto | http://127.0.0.1:8000/produtos/novo/ |
 | API de usuários | http://127.0.0.1:8000/api/usuarios/ |
-| Cursos | http://127.0.0.1:8000/cursos/ |
 | Django Admin | http://127.0.0.1:8000/admin/ |
+
+### Dados de exemplo
+
+O `migrate` já deixa o sistema com dados para avaliação, por meio de migrações de dados:
+
+| O quê | Quantidade | Migração |
+|---|---|---|
+| Cursos | 6 | `escola/0002_dados_exemplo` |
+| Alunos (matriculados em 1 a 3 cursos) | 6 | `escola/0002_dados_exemplo` |
+| Produtos da instituição | 3 | `produtos/0002_dados_exemplo` |
+| Usuários da API (Carlos e João) | 2 | `api/0002_carrega_usuarios_iniciais` |
 
 ## Testes
 
