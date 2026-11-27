@@ -11,7 +11,7 @@ class ProdutoForm(forms.ModelForm):
         model = Produto
         fields = ["nome", "descricao", "preco", "validade"]
         widgets = {
-            "nome": forms.TextInput(attrs={"placeholder": "Ex.: Leite integral 1 L"}),
+            "nome": forms.TextInput(attrs={"placeholder": "Ex.: Apostila digital de Banco de Dados"}),
             "descricao": forms.Textarea(attrs={"rows": 3}),
             "preco": forms.NumberInput(attrs={"step": "0.01", "min": "0.01"}),
             "validade": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),

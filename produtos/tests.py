@@ -14,8 +14,8 @@ class ProdutoNewViewTests(TestCase):
 
     def dados_validos(self, **extra):
         dados = {
-            "nome": "Café 500 g",
-            "descricao": "Café torrado e moído",
+            "nome": "Kit de laboratório de Redes",
+            "descricao": "Acesso ao laboratório virtual por 6 meses",
             "preco": "18.90",
             "validade": (timezone.localdate() + timedelta(days=180)).isoformat(),
         }
@@ -32,7 +32,7 @@ class ProdutoNewViewTests(TestCase):
         response = self.client.post(self.url, self.dados_validos())
         self.assertRedirects(response, reverse("produtos:produto_list"))
         produto = Produto.objects.get()
-        self.assertEqual(produto.nome, "Café 500 g")
+        self.assertEqual(produto.nome, "Kit de laboratório de Redes")
         self.assertEqual(produto.preco, Decimal("18.90"))
 
     def test_post_invalido_nao_grava(self):

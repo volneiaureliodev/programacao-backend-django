@@ -47,9 +47,25 @@ ALUNOS = [
 ]
 
 PRODUTOS = [
-    {"nome": "Feijão carioca 1 kg", "descricao": "Feijão tipo 1, grãos selecionados", "preco": "8.79", "dias": 300},
-    {"nome": "Azeite extra virgem 500 ml", "descricao": "Acidez máxima de 0,5%", "preco": "32.90", "dias": 540},
-    {"nome": "Biscoito integral 200 g", "descricao": "Sem adição de açúcar", "preco": "4.59", "dias": 120},
+    # No contexto da instituição de ensino, a validade é o prazo de acesso, da licença ou do voucher.
+    {
+        "nome": "Apostila digital: Django na prática",
+        "descricao": "Material de apoio do curso Programação Back-end, com acesso à plataforma.",
+        "preco": "49.90",
+        "dias": 365,
+    },
+    {
+        "nome": "Voucher de certificação em Segurança da Informação",
+        "descricao": "Inscrição para o exame de certificação ao final do curso.",
+        "preco": "299.00",
+        "dias": 180,
+    },
+    {
+        "nome": "Assinatura do laboratório virtual Mobile",
+        "descricao": "Acesso aos emuladores Android e iOS na nuvem para o curso Desenvolvimento Mobile.",
+        "preco": "89.90",
+        "dias": 120,
+    },
 ]
 
 

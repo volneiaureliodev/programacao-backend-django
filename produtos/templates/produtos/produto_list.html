@@ -24,7 +24,7 @@
             <tr>
               <td>{{ produto.nome }}</td>
               <td class="text-muted">{{ produto.descricao|default:"—" }}</td>
-              <td class="text-end">R$ {{ produto.preco }}</td>
+              <td class="text-end text-nowrap">R$ {{ produto.preco }}</td>
               <td>{{ produto.validade|date:"d/m/Y" }}</td>
             </tr>
           {% endfor %}
